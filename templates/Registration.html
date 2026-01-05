@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <script src="{{ url_for('static', filename='js/EnterInSistem.js') }}"></script>
+</head>
+<body>
+    <div>
+        <p>Введите имя</p>
+        <input type="text" 
+        class="UserName"
+        maxlength="8"
+        minlength="4"
+        required>
+        <p>Введите пароль</p>
+        <input type="password"
+        class="Password"
+        maxlength="8"
+        minlength="4"
+        required>
+    </div>
+    <div>
+        <button class="RegistrationInSistem">Зарегистрироваться</button>
+    </div>
+    <p class="Exapt"></p>
+    <div>
+        <button class="EntorInSistem">войти</button>
+    </div>
+</body>
+</html>
