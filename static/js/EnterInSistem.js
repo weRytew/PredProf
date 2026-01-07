@@ -17,12 +17,22 @@ function Main(){
         if (result.message == "Success!"){
             window.location.href = result.nextPage
         }
+        else {
+            const errorTeg = document.getElementById('ErrorText')
+            errorTeg.textContent = "неправильный username или пароль"
+        }
 
         console.log(result)
     }
 
-    const applicantForm = document.getElementById('mars-once')
+    function goToRegPage() {
+        window.location.href = "/registration"
+    }
+
+    const applicantForm = document.getElementById('regForm')
+    const regButton = document.getElementById('buttonForReg')
     applicantForm.addEventListener('submit', handleFormSubmit)
+    regButton.addEventListener('click', goToRegPage)
 }
 
 window.onload = Main;

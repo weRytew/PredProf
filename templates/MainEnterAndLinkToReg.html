@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Регистрация</title>
+    <title>Вход</title>
     <script src="{{ url_for('static', filename='js/EnterInSistem.js') }}"></script>
 </head>
 <body>
-    <form id="mars-once" method="POST">
+    <p id="ErrorText"></p>
+    <form id="regForm" method="POST">
         <label>
             Ваше имя от 4 до 8 символов:
             <input type="text"
@@ -36,5 +37,6 @@
         </label><br>
         <button type="submit">войти</button>
     </form>
+    <button id="buttonForReg">регистрация</button>
 </body>
 </html>
