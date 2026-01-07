@@ -1,17 +1,17 @@
 import sqlite3
 
 # что-то с пользователями
-def AddUser(username, password, tel):
-    dataBase = sqlite3.connect("mydb.sql")
-    cursor = dataBase.cursor()
-    cursor.execute("INSERT INTO users (username, password, tel) VALUES (?, ?, ?)", (username, password, tel))
-    dataBase.commit()
-    dataBase.close()
+# def AddUser(username, password, tel):
+#     dataBase = sqlite3.connect("mydb.sql")
+#     cursor = dataBase.cursor()
+#     cursor.execute("INSERT INTO users (username, password, tel) VALUES (?, ?, ?)", (username, password, tel))
+#     dataBase.commit()
+#     dataBase.close()
 
 def AddEaters(username, password, tel):
     dataBase = sqlite3.connect("mydb.sql")
     cursor = dataBase.cursor()
-    cursor.execute("INSERT INTO eaters (username, password, tel, attendance, allergens, payment, balans) VALUES (?, ?, ?, ?, ?, ?, ?)", (username, password, tel, None, "", None, 0))
+    cursor.execute("INSERT INTO eaters (username, password, tel, attendance, allergens, payment, balans) VALUES (?, ?, ?, ?, ?, ?, ?)", (username, password, tel, "", "", "", 0))
     dataBase.commit()
     dataBase.close()
 
@@ -92,7 +92,17 @@ def AddFood(day, meal, food, cost, col):
         return True  # добавлено
     return False # уже существует
 
-def ChengFood(day, meal, food, cost, col):
+def payFood(day, meal):
+    dataBase = sqlite3.connect("mydb.sql")
+    cursor = dataBase.cursor()
+    cursor.execute("SELECT * FROM manuOnweek WHERE day = ? AND meal = ?", (day, meal))
+    data = cursor.fetchall()
+    print(data, data[-1])
+    cursor.execute(f"UPDATE manuOnweek SET col = ? WHERE day = ? AND meal = ?", (int(data[0][-1])-1 ,day, meal))
+    dataBase.commit()
+    dataBase.close()
+
+def ChengFoodForManu(day, meal, food, cost, col):
     dataBase = sqlite3.connect("mydb.sql")
     cursor = dataBase.cursor()
     cursor.execute(f"SELECT * FROM manuOnweek WHERE day = ? AND meal = ?", (day, meal))

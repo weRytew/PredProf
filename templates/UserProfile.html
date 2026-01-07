@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Меню</h1>
-    <form action="/pay" method="post" id="formaForPayFood  ">
+    <form action="/pay" method="post" id="formaForPayFood">
         <table border="">
             <thead>
                 <tr>
@@ -43,9 +43,17 @@
             <input name="colMoney" type="number" required placeholder="введите сумму">
             <button type="submit">пополнить</button>
         </form>
-    <h2>купить</h2>
-<!--        <form action="/pay" method="post" id="formaForPayFood  ">-->
-<!--        </form>-->
+    <h2>покупки</h2>
+        {% for i in get_flashed_messages() %}
+        <p class="flash" >{{i}}</p>
+        {% endfor %}
+        <form action="" method="post" id="">
+            {% for i in payment %}
+            <label i[1]+i[2]>
+                <input type="checkbox" value="on">
+            </label>
+            {% endfor %}
+        </form>
     <h2>алергены</h2>
         <form action="/addAlergens" method="post">
             <input name="alergens" type="text" required placeholder="введите то на что у вас аллергия">

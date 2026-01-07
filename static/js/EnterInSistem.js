@@ -8,7 +8,6 @@ function Main(){
     }
 
     async function handleFormSubmit(event) {
-        // Просим форму не отправлять данные самостоятельно
         event.preventDefault()
         const data = new FormData(event.target)
         console.log(Array.from(data.entries()))

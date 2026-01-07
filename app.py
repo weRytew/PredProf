@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, url_for, session, redirect, abort
+from flask import Flask, render_template, request, jsonify, url_for, session, redirect, abort, flash
 import json
 import sqlite3
 import base
@@ -74,16 +74,79 @@ def profile(name):
         abort(401)
     if request.method == "GET":
         print(session["userLogged"], session["password"])
-        userData = base.getDataEters(session["userLogged"], session["password"])
-        balans = userData[6]
-        allergens = userData[4]
+        dataUser = base.getDataEters(session["userLogged"], session["password"])
+        balans = dataUser[6]
+        allergens = dataUser[4]
         if allergens == None:
             allergens = ["тут пок ничего нет"]
         else:
             allergens = allergens.split()
-        return render_template('UserProfile.html', balans=balans, allergens=allergens, comments="/comments")
+        return render_template('UserProfile.html', payment=dataUser[5].split(","), balans=int(dataUser[-1]),
+                               allergens=dataUser[4].split(),
+                               comments="/comments")
     if request.method == "POST":
         print("d")
+
+@app.route('/pay', methods=['POST'])
+def pay():
+    if "userLogged" not in session:
+        return redirect(url_for("enter"))
+    if request.method == "POST":
+        dataUser = base.getDataEters(session["userLogged"], session["password"])
+        a = request.form.items()
+        k = []
+        for i in a:
+            k.append(i[0])
+            print(i, 121313)
+        payment = countThePrice(k, dataUser)
+        manu = base.getData("manuOnweek")
+        print(manu, 2323234532454353566436356)
+        print(payment, 19342)
+        if type(payment) is not str and len(payment) == 1:
+            flash("выбран уже купленный товар")
+        elif type(payment) is not str and len(payment) == 2:
+            flash("выбран товар которого нет в наличии")
+        elif type(payment) is not str and len(payment) == 3:
+            flash("недостаточно средств для покупки")
+        return redirect(url_for("profile", name=session["userLogged"]))
+
+def countThePrice(tochtokupili, dataUser):
+    arrayWithIDday = ["monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    arrayWithTrans = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
+    manu = base.getData("manuOnweek")
+    chena = 0
+    k = []
+    for i in tochtokupili:
+        meal = "обед"
+        ruday = arrayWithTrans[arrayWithIDday.index(i[:len(i)-1])]
+        if i[-1] == "Z":
+            meal = "завтрак"
+        elif i[-1] == "O":
+            meal = "обед"
+        for j in manu:
+            print(manu, "dssd")
+            if ruday in j and meal in j:
+                if (ruday + " " + meal) in dataUser[5]:
+                    return [False]
+                if int(j[-1]) == 0:
+                    return (False, False)
+                k.append([ruday, meal])
+                chena += int(j[3])
+    print(manu, 1212)
+    payment = ""
+    if int(dataUser[-1]) - chena < 0:
+        return (False, False, False)
+    for i in k:
+        meal = i[1]
+        ruday = i[0]
+        for j in manu:
+            if ruday in j and meal in j:
+                payment = payment + ruday + " " + meal + ","
+    base.chengEters(session["userLogged"], session["password"], "balans", int(dataUser[-1]) - chena)
+    base.chengEters(session["userLogged"], session["password"], "payment", dataUser[5] + payment)
+    for i in k:
+        base.payFood(i[0], i[1])
+    return payment
 
 @app.route('/comments', methods=['GET', 'POST'])
 def comments():
@@ -128,10 +191,12 @@ def getMany():
         allergens = beforCheng[4]
         newValue = beforCheng[-1] + int(request.form["colMoney"])
         base.chengEters(session["userLogged"], session["password"], "balans", newValue)
+        beforCheng = base.getDataEters(session["userLogged"], session["password"])
+        print(beforCheng)
         return render_template('UserProfile.html', balans=newValue, allergens=allergens, comments="/comments")
 
 
-@app.route('/manu/value', methods=['GET', 'POST'])
+@app.route('/manu/value', methods=['GET'])
 def manuValue():
     if request.method == "GET":
         # print(base.getManu())

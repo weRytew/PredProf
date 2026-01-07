@@ -98,6 +98,7 @@ function Main(){
             if (flag){
                 newth = document.createElement("input")
                 newth.type = "checkbox"
+                newth.name = arrayWithIDday[i] + "Z"
                 newth.id = arrayWithIDday[i] + "Z"
                 newtr.appendChild(newth)
                 tableManuZ.appendChild(newtr)
@@ -125,6 +126,7 @@ function Main(){
             if (flag){
                 newth = document.createElement("input")
                 newth.type="checkbox"
+                newth.name = arrayWithIDday[i] + "O"
                 newth.id = arrayWithIDday[i] + "O"
                 newtr.appendChild(newth)
                 tableManuO.appendChild(newtr)
@@ -132,15 +134,15 @@ function Main(){
         }
     }
 
-    function makeFormForPay(manuList){
-        const tableManuO = document.getElementById('formaForPayFood')
-        const arrayWithIDday = ["monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-        const arrayWithTrans = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
-        for(let i = 0; i < arrayWithIDday.length; i++){
-            newLable = document.createElement("label")
-            newLable.textContent =
-        }
-    }
+//    function makeFormForPay(manuList){
+//        const tableManuO = document.getElementById('formaForPayFood')
+//        const arrayWithIDday = ["monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+//        const arrayWithTrans = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
+//        for(let i = 0; i < arrayWithIDday.length; i++){
+//            newLable = document.createElement("label")
+//            newLable.textContent =
+//        }
+//    }
 
     async function getManu(){
         const response = await fetch("/manu/value")
@@ -154,7 +156,34 @@ function Main(){
             const manuList = await getManu()
             rendorTable(manuList)
     }
+
+//    async function sendData(data) {
+//        return await fetch('/', {
+//            method: 'POST',
+//            body: data,
+//        })
+//    }
+//
+//    async function handleFormSubmit(event) {
+//        event.preventDefault()
+//        const data = new FormData(event.target)
+////        console.log(Array.from(data.entries()))
+//        const response = await sendData(data)
+//        const result = await response.json();
+//        if (result.message == "Success!"){
+//            window.location.href = result.nextPage
+//        }
+//        else {
+//            const errorTeg = document.getElementById('ErrorText')
+//            errorTeg.textContent = "неправильный username или пароль"
+//        }
+//
+////        console.log(result)
+//    }
     main()
+//    const applicantForm = document.getElementById('formForPay')
+//    applicantForm.addEventListener('submit', handleFormSubmit)
+
 //    getManu()
 }
 
