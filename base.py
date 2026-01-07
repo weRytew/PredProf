@@ -11,7 +11,7 @@ def AddUser(username, password, tel):
 def AddEaters(username, password, tel):
     dataBase = sqlite3.connect("mydb.sql")
     cursor = dataBase.cursor()
-    cursor.execute("INSERT INTO eaters (username, password, tel) VALUES (?, ?, ?)", (username, password, tel))
+    cursor.execute("INSERT INTO eaters (username, password, tel, attendance, allergens, payment, balans) VALUES (?, ?, ?, ?, ?, ?, ?)", (username, password, tel, None, "", None, 0))
     dataBase.commit()
     dataBase.close()
 
@@ -23,6 +23,27 @@ def AddEaters(username, password, tel):
 #     if dataUsers != []:
 #         return True
 #     return False
+def getDataEters(username, password):
+    dataBase = sqlite3.connect("mydb.sql")
+    cursor = dataBase.cursor()
+    # cursor.execute(
+    #     """CREATE TABLE IF NOT EXISTS eaters (username TEXT, password TEXT, tel TEXT, attendance TEXT, attendance TEXT, payment TEXT, balans TEXT)""")
+    cursor.execute("SELECT * FROM eaters WHERE username = ? AND password = ?", (username, password))
+    dataUsers = cursor.fetchall()
+    print(dataUsers)
+    if dataUsers != []:
+        return dataUsers[0]
+    return None
+
+
+
+def chengEters(username, password, whatCheng, newValue):
+    dataBase = sqlite3.connect("mydb.sql")
+    cursor = dataBase.cursor()
+    cursor.execute("SELECT * FROM eaters WHERE username = ? AND password = ?", (username, password))
+    cursor.execute(f"UPDATE eaters SET {whatCheng} = ? WHERE username = ?", (newValue, username))
+    dataBase.commit()
+    dataBase.close()
 
 def ChekUserCreat(username, where):
     dataBase = sqlite3.connect("mydb.sql")
@@ -85,16 +106,44 @@ def ChengFood(day, meal, food, cost, col):
         return True  # изменено
     return False # не существует
 
+def addComments(userName, text):
+    dataBase = sqlite3.connect("mydb.sql")
+    cursor = dataBase.cursor()
+    try:
+        cursor.execute("INSERT INTO comments (who, value) VALUES (?, ?)",
+                       (userName, text))
+        dataBase.commit()
+        dataBase.close()
+        return True
+    except:
+        dataBase.commit()
+        dataBase.close()
+        return False
+
+def getAllComments():
+    dataBase = sqlite3.connect("mydb.sql")
+    cursor = dataBase.cursor()
+    try:
+        cursor.execute(f"SELECT * FROM comments")
+        data = cursor.fetchall()
+        print(data, "gggggg")
+        return data
+    except:
+        return None
+
+
+
 def Start():
     dataBase = sqlite3.connect("mydb.sql")
     cursor = dataBase.cursor()
 
-    cursor.execute("""CREATE TABLE IF NOT EXISTS users (username TEXT, password TEXT, tel TEXT)""")
-    cursor.execute("""CREATE TABLE IF NOT EXISTS eaters (username TEXT, password TEXT, tel TEXT, attendance TEXT, allergens TEXT, payment TEXT, balans TEXT)""")
+    # cursor.execute("""CREATE TABLE IF NOT EXISTS users (username TEXT, password TEXT, tel TEXT)""")
+    cursor.execute("""CREATE TABLE IF NOT EXISTS eaters (username TEXT, password TEXT, tel TEXT, attendance TEXT, allergens TEXT, payment TEXT, balans INTEGER)""")
     cursor.execute("""CREATE TABLE IF NOT EXISTS admins (username TEXT, password TEXT)""")
     cursor.execute("""CREATE TABLE IF NOT EXISTS cooks (username TEXT, password TEXT)""")
     cursor.execute("""CREATE TABLE IF NOT EXISTS manuOnweek (day TEXT, meal TEXT ,food TEXT, cost TEXT, col INTEGER)""")
     cursor.execute("""CREATE TABLE IF NOT EXISTS purchaseRequests (status INTEGER, value TEXT)""")
+    cursor.execute("""CREATE TABLE IF NOT EXISTS comments (who TEXT, value TEXT)""")
 
     dataBase.commit()
     dataBase.close()
